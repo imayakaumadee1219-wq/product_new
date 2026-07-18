@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: product-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: pro_1
+    ports:
+      - "3306:3306"
+
+  app:
+    build: .
+    container_name: product-description
+    ports:
+      - "9091:9091"
+    depends_on:
+      - mysql

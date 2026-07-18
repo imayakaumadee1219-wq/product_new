@@ -27,20 +27,23 @@ class resourceNameController {
     ProductRepo repository;
 
     @GetMapping
-    public ResponseEntity<List<Products>> getAll() {
-        try {
-            List<Products> items = new ArrayList<Products>();
+public ResponseEntity<List<Products>> getAll() {
+    try {
+        List<Products> items = new ArrayList<>();
 
-            repository.findAll().forEach(items::add);
+        repository.findAll().forEach(items::add);
 
-            if (items.isEmpty())
-                return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-
-            return new ResponseEntity<>(items, HttpStatus.OK);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.EXPECTATION_FAILED).body(null);
+        if (items.isEmpty()) {
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }
+
+        return new ResponseEntity<>(items, HttpStatus.OK);
+
+    } catch (Exception e) {
+        e.printStackTrace();  
+        return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
     }
+}
 
     @GetMapping("{id}")
     public ResponseEntity<Products> getById(@PathVariable("id") Integer id) {
@@ -59,7 +62,8 @@ class resourceNameController {
             Products savedItem = repository.save(item);
             return new ResponseEntity<>(savedItem, HttpStatus.CREATED);
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.EXPECTATION_FAILED).body(null);
+    e.printStackTrace();
+    return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
